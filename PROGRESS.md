@@ -40,7 +40,17 @@ While doing this the Android build failed, because permission_handler needs SDK 
 The gallery uses tokens only, so it also proves that changing a token changes the screen.
 
 
+Step 3, piece 2: Buttons
+------------------------
+
+I build WmButton in wm_ui, with primary, secondary and text kinds. The gallery shows each kind in its states: normal, disabled and, for primary, loading.
+
+On the emulator the primary button darkens while I hold it, the disabled buttons look flat and ignore taps, and the loading button keeps the primary colour with a spinner. My first version of the loading state looked like a disabled button with a dot, so I changed it to keep the normal fill.
+
+The button reads every colour, size and radius from the tokens, and its height is a minimum so large text will not clip.
+
+
 Next
 ----
 
-I will build the components one at a time, starting with the buttons: primary, secondary and text. Each one will read its colours, size and radius from the tokens, and will appear in the gallery in every state, in light and dark.
+I will build the status chip and the amount display next, then the card tile, list row, segmented control, code input, step indicator, camera frame and wallet button, and add each to the gallery.

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Semantic colour tokens. Screens and components read these, never raw hex.
 @immutable
 class WmColors extends ThemeExtension<WmColors> {
   const WmColors({
@@ -31,10 +30,8 @@ class WmColors extends ThemeExtension<WmColors> {
   final Color textPrimary;
   final Color textSecondary;
 
-  /// Dividers and card edges (decorative).
   final Color border;
 
-  /// Input borders and outlined buttons (needs 3:1 against the surface).
   final Color borderStrong;
   final Color success;
   final Color successBg;
@@ -44,16 +41,16 @@ class WmColors extends ThemeExtension<WmColors> {
   final Color errorBg;
 
   static const light = WmColors(
-    primary: Color(0xFF3C5D47), // primary-700
+    primary: Color(0xFF3C5D47),
     onPrimary: Color(0xFFFFFFFF),
-    primaryPressed: Color(0xFF283E30), // primary-800
-    background: Color(0xFFF0F5F2), // background-50
+    primaryPressed: Color(0xFF283E30),
+    background: Color(0xFFF0F5F2),
     surface: Color(0xFFFFFFFF),
-    surfaceMuted: Color(0xFFE0EBE6), // background-100
-    textPrimary: Color(0xFF0A100D), // text-950
-    textSecondary: Color(0xFF3B5E4D), // text-700
-    border: Color(0xFFC2D6CC), // background-200
-    borderStrong: Color(0xFF669980), // background-500
+    surfaceMuted: Color(0xFFE0EBE6),
+    textPrimary: Color(0xFF0A100D),
+    textSecondary: Color(0xFF3B5E4D),
+    border: Color(0xFFC2D6CC),
+    borderStrong: Color(0xFF669980),
     success: Color(0xFF14653A),
     successBg: Color(0xFFDDF0E3),
     warning: Color(0xFF7A4F00),
@@ -63,8 +60,8 @@ class WmColors extends ThemeExtension<WmColors> {
   );
 
   static const dark = WmColors(
-    primary: Color(0xFF83AF92), // primary-600 (dark scale)
-    onPrimary: Color(0xFF0A100C), // primary-50 (dark scale)
+    primary: Color(0xFF83AF92),
+    onPrimary: Color(0xFF0A100C),
     primaryPressed: Color(0xFFA2C3AD),
     background: Color(0xFF0A0F0D),
     surface: Color(0xFF141F1A),

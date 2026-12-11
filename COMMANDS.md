@@ -234,6 +234,23 @@ flutter run
 ```
 
 
+Step 3, piece 2: Buttons
+------------------------
+
+3.4 I create the button component in the package, export it from wm_ui.dart, and add every kind and state to the gallery.
+
+```
+packages/wm_ui/lib/src/components/wm_button.dart
+```
+
+3.5 I analyze and run, then check each state in light and dark. I press and hold the primary button to see it darken, and I force dark mode with adb.
+
+```powershell
+flutter analyze
+flutter run
+```
+
+
 Troubleshooting: compile against SDK 37
 ---------------------------------------
 

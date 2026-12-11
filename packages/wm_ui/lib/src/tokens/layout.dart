@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 
-/// 4 pt grid.
 abstract final class WmSpace {
   static const double xs = 4;
   static const double sm = 8;
@@ -28,7 +27,6 @@ abstract final class WmMotion {
   static const Duration duration = Duration(milliseconds: 200);
   static const Curve curve = Curves.easeOut;
 
-  /// Zero duration when the system "reduce motion" setting is on.
   static Duration of(BuildContext context) =>
       MediaQuery.disableAnimationsOf(context) ? Duration.zero : duration;
 }

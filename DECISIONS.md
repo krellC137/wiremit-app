@@ -71,6 +71,18 @@ main.dart only starts the app, so providers and other setup have one obvious pla
 The gallery screen is temporary. It shows the type scale and a stand-in button built from tokens only, with no hex values and no magic numbers. It will grow into the full component gallery as I build each component.
 
 
+Buttons
+-------
+
+There is one button widget, WmButton, with three kinds: primary, secondary and text. Primary is a filled pill 52 high, secondary is an outline pill, and text has no fill and is 48 high for the touch target. One widget keeps the three looking related and means a change to the pill shape or press feel happens in one place.
+
+A button is disabled when onPressed is null, as in Flutter's own buttons, so there is one clear rule and no extra flag. A loading button keeps its normal colours and shows a spinner, so it reads as busy and not as switched off, and it ignores taps while it loads.
+
+The height is a minimum and not a fixed value, so at large text sizes the label can wrap and the button grows instead of clipping. Press and disabled colours come from tokens, and the colour change uses the 200 ms motion token, which drops to zero when reduce motion is on.
+
+I use a spinner here because a button loads for a moment on one action. Screens will use skeletons for loading content.
+
+
 Fonts
 -----
 

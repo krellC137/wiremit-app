@@ -1,6 +1,4 @@
 // ignore_for_file: avoid_print
-// Run from packages/wm_ui:  dart run tool/contrast.dart
-// Checks every text/background pair against WCAG AA.
 import 'dart:math';
 
 double _lin(int v) {
@@ -35,7 +33,6 @@ void main() {
       'warningBg': 0x3A2B08, 'error': 0xF2A7A1, 'errorBg': 0x3B1512,
     },
   };
-  // (foreground, background, minimum ratio)
   const pairs = [
     ['onPrimary', 'primary', 4.5],
     ['textPrimary', 'background', 4.5],

@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:wm_ui/wm_ui.dart';
 
-/// Temporary gallery. It grows as we add components.
 class GalleryScreen extends StatelessWidget {
   const GalleryScreen({super.key});
 
@@ -20,19 +19,48 @@ class GalleryScreen extends StatelessWidget {
           Text('Body style, the default text.', style: WmText.body),
           Text('Caption style for hints.',
               style: WmText.caption.copyWith(color: c.textSecondary)),
-          const SizedBox(height: WmSpace.lg),
-          Container(
-            height: WmSize.button,
-            decoration: BoxDecoration(
-              color: c.primary,
-              borderRadius: BorderRadius.circular(WmRadius.pill),
-            ),
-            alignment: Alignment.center,
-            child: Text('Primary button',
-                style: WmText.button.copyWith(color: c.onPrimary)),
+          const _Section('Primary button'),
+          WmButton(label: 'Continue', onPressed: () {}),
+          const _Gap(),
+          const WmButton(label: 'Disabled', onPressed: null),
+          const _Gap(),
+          WmButton(label: 'Loading', onPressed: () {}, loading: true),
+          Padding(
+            padding: const EdgeInsets.only(top: WmSpace.xs),
+            child: Text('Always loading here, to show the state.',
+                style: WmText.caption.copyWith(color: c.textSecondary)),
           ),
+          const _Section('Secondary button'),
+          WmButton(
+              label: 'Cancel', onPressed: () {}, kind: WmButtonKind.secondary),
+          const _Gap(),
+          const WmButton(
+              label: 'Disabled', onPressed: null, kind: WmButtonKind.secondary),
+          const _Section('Text button'),
+          WmButton(label: 'Resend code', onPressed: () {}, kind: WmButtonKind.text),
+          const _Gap(),
+          const WmButton(
+              label: 'Disabled', onPressed: null, kind: WmButtonKind.text),
         ],
       ),
     );
   }
+}
+
+class _Section extends StatelessWidget {
+  const _Section(this.title);
+  final String title;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(top: WmSpace.xl, bottom: WmSpace.md),
+        child: Text(title, style: WmText.heading),
+      );
+}
+
+class _Gap extends StatelessWidget {
+  const _Gap();
+
+  @override
+  Widget build(BuildContext context) => const SizedBox(height: WmSpace.md);
 }

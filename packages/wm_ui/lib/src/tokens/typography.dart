@@ -1,6 +1,5 @@
 import 'package:flutter/painting.dart';
 
-/// Poppins type scale. `package: 'wm_ui'` is needed because the font is bundled here.
 abstract final class WmText {
   static const _family = 'Poppins';
   static const _pkg = 'wm_ui';
