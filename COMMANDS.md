@@ -207,3 +207,55 @@ dart run tool/contrast.dart
 ```powershell
 flutter analyze
 ```
+
+
+Step 3: Connect the theme
+-------------------------
+
+3.1 I replace main.dart so it only starts the app, and I add app.dart and a temporary gallery screen.
+
+```
+lib/main.dart
+lib/app.dart
+lib/features/gallery/gallery_screen.dart
+```
+
+3.2 I check that the test folder is empty. The default counter test refers to MyApp, which no longer exists, so I delete it if it is there.
+
+```powershell
+Get-ChildItem test
+```
+
+3.3 I analyze and run the app. I check that Poppins renders, that the button is a 52 pixel pill, and that the colours flip when the emulator switches to dark mode.
+
+```powershell
+flutter analyze
+flutter run
+```
+
+
+Troubleshooting: compile against SDK 37
+---------------------------------------
+
+The build failed with permission_handler_android requiring Android SDK 37 while the app compiled against 36. I set compileSdk to 37 in android/app/build.gradle.kts. This only changes which APIs the code can use, not which phones can run the app.
+
+```
+compileSdk = 37
+```
+
+The Android 37 platform was already installed. If it is missing, I install it with the command below.
+
+```powershell
+& "C:\Android\sdk\cmdline-tools\latest\bin\sdkmanager.bat" --sdk_root="C:\Android\sdk" "platforms;android-37"
+```
+
+
+Testing dark mode on the emulator
+---------------------------------
+
+The Settings switch did not change the emulator, which kept reporting Night mode: no. I force it from the command line, and the running app flips without a restart.
+
+```powershell
+& "C:\Android\sdk\platform-tools\adb.exe" shell cmd uimode night yes
+& "C:\Android\sdk\platform-tools\adb.exe" shell cmd uimode night no
+```

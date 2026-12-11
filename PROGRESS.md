@@ -28,7 +28,19 @@ I change a few things from the supplied palette to pass contrast. The reasons ar
 One thing I learn here: in Flutter 3.50 the import package:flutter/material.dart is deprecated, and the Material widgets move to material_ui. I use that package in wm_ui.
 
 
+Step 3, piece 1: Connect the theme
+----------------------------------
+
+I connect the theme to the app so I can see it for the first time. main.dart now only starts the app. app.dart builds the MaterialApp with both themes and follows the system light and dark setting. A temporary gallery screen shows the five text styles and a stand-in primary button.
+
+On the Android emulator the Poppins text renders, the button is a dark green 52 pixel pill with white text, and the page background is the pale sage from the palette. I check dark mode by forcing night mode on the emulator with adb, and the colours flip without a restart: the background turns near black, the app bar dark green, the text pale and the button pale green with dark text.
+
+While doing this the Android build failed, because permission_handler needs SDK 37 and the app compiled against 36. I set compileSdk to 37, which is backward compatible.
+
+The gallery uses tokens only, so it also proves that changing a token changes the screen.
+
+
 Next
 ----
 
-I will connect the theme to the app with a temporary gallery screen, so I can see the palette and Poppins on the emulator. After that I will build the components one at a time, starting with the buttons.
+I will build the components one at a time, starting with the buttons: primary, secondary and text. Each one will read its colours, size and radius from the tokens, and will appear in the gallery in every state, in light and dark.

@@ -61,6 +61,16 @@ I added a borderStrong colour for input borders and outlined buttons. WCAG asks 
 A script at packages/wm_ui/tool/contrast.dart checks every text and background pair in both themes. All 24 pairs pass, and I will rerun the script whenever a colour changes. The lowest is 3.26 to 1 for the input border, which needs 3 to 1.
 
 
+Theme wiring
+------------
+
+The app builds one MaterialApp in app.dart, with WmTheme.light() and WmTheme.dark(). For now the theme mode follows the system setting. I will add the in-app override, remembered between launches, when I build the settings.
+
+main.dart only starts the app, so providers and other setup have one obvious place to go later, which is app.dart.
+
+The gallery screen is temporary. It shows the type scale and a stand-in button built from tokens only, with no hex values and no magic numbers. It will grow into the full component gallery as I build each component.
+
+
 Fonts
 -----
 
