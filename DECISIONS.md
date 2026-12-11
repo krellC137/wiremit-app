@@ -36,6 +36,31 @@ I will use provider, shared_preferences, camera, permission_handler, image_picke
 These are low level primitives only, as the brief allows. There will be no UI kits and no identity or liveness SDKs. I will skip intl and write the money formatter by hand. I will skip google_fonts because Poppins will be bundled with the app. Golden tests will use plain flutter_test.
 
 
+A note on material_ui. In Flutter 3.50 the Material widgets moved out of the flutter package into material_ui, and the old import is deprecated. It is the SDK's own library and not a component kit, so I use it in both the app and wm_ui.
+
+
+Design tokens
+-------------
+
+All colours, type styles, spacing, radii, sizes and motion live in one place, packages/wm_ui/lib/src/tokens. Screens and components will read these tokens and never use raw values, so changing a value there changes the whole app.
+
+Colours are semantic roles such as primary, surface and error, read with context.wm. Spacing follows the 4 point grid. Motion is 200 ms ease out, and it drops to zero when the system reduce motion setting is on. Every text style names the wm_ui package, because otherwise Flutter cannot find the bundled font.
+
+
+Palette and contrast
+--------------------
+
+The base is the sage and teal palette supplied with the brief. Some of its mid tones fail WCAG AA when text sits on them, so I use darker steps for fills and text.
+
+In the light theme the primary fill is primary 700 with white text. White on primary 500 is about 3.2 to 1 and fails, while primary 700 reaches 7.37 to 1. Secondary text is text 700, because text 600 gave only 4.26 to 1 on the background.
+
+In the dark theme the primary fill is primary 600 with primary 950 text, and secondary text is a pale green.
+
+I added a borderStrong colour for input borders and outlined buttons. WCAG asks for 3 to 1 on the edges of controls, and the soft border was too faint. Success, warning and error colours are not in the supplied palette, so I added my own, each with a tinted background for status chips.
+
+A script at packages/wm_ui/tool/contrast.dart checks every text and background pair in both themes. All 24 pairs pass, and I will rerun the script whenever a colour changes. The lowest is 3.26 to 1 for the input border, which needs 3 to 1.
+
+
 Fonts
 -----
 

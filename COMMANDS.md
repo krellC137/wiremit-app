@@ -1,36 +1,39 @@
-# Commands log
+Commands log
+============
 
-Every command we run, in order, with what it does. Run them from the project root unless told otherwise. The project root is the folder that contains pubspec.yaml.
+This is every command I run, in order, with what it does. I run them from the project root unless I say otherwise. The project root is the folder that contains pubspec.yaml.
 
-We started with Flutter 3.50.2 on the stable channel, using PowerShell on Windows 11.
+I started with Flutter 3.50.2 on the stable channel, using PowerShell on Windows 11.
 
-## Step 1: Scaffold
 
-1.1 Create the app for Android and iOS only. The dot at the end means create it in the current folder.
+Step 1: Scaffold
+----------------
+
+1.1 I create the app for Android and iOS only. The dot at the end means create it in the current folder.
 
 ```powershell
 flutter create --platforms=android,ios --org com.wiremit --project-name wiremit_app .
 ```
 
-1.2 Create the component package. It will hold tokens, theme and components.
+1.2 I create the component package. It will hold tokens, theme and components.
 
 ```powershell
 flutter create --template=package packages/wm_ui
 ```
 
-1.3 Link the package to the app.
+1.3 I link the package to the app.
 
 ```powershell
 flutter pub add wm_ui --path packages/wm_ui
 ```
 
-1.4 Add the app dependencies. The reasons are in DECISIONS.md.
+1.4 I add the app dependencies. The reasons are in DECISIONS.md.
 
 ```powershell
 flutter pub add provider shared_preferences camera permission_handler image_picker file_picker local_auth flutter_secure_storage cryptography path_provider
 ```
 
-1.5 Download the Poppins font into the package. Each file should be around 150 KB. A size of a few KB means an error page was saved, so run it again.
+1.5 I download the Poppins font into the package. Each file should be around 150 KB. A size of a few KB means an error page was saved, so I run it again.
 
 ```powershell
 New-Item -ItemType Directory -Force packages/wm_ui/assets/fonts
@@ -41,7 +44,7 @@ foreach ($f in "Poppins-Regular.ttf","Poppins-Medium.ttf","Poppins-SemiBold.ttf"
 Get-ChildItem packages/wm_ui/assets/fonts | Select-Object Name, Length
 ```
 
-Then register the fonts in packages/wm_ui/pubspec.yaml under the flutter section.
+Then I register the fonts in packages/wm_ui/pubspec.yaml under the flutter section.
 
 ```yaml
 flutter:
@@ -56,28 +59,28 @@ flutter:
           weight: 600
 ```
 
-1.6 Create the mock data folder.
+1.6 I create the mock data folder.
 
 ```powershell
 New-Item -ItemType Directory -Force assets/data
 New-Item -ItemType File assets/data/dashboard.json
 ```
 
-Then register it in the app pubspec.yaml under the flutter section.
+Then I register it in the app pubspec.yaml under the flutter section.
 
 ```yaml
   assets:
     - assets/data/
 ```
 
-1.7 Create the folder skeleton.
+1.7 I create the folder skeleton.
 
 ```powershell
 $dirs = "lib/core","lib/domain","lib/data","lib/settings","lib/features/dashboard","lib/features/card","lib/features/wallet","lib/features/identity","lib/features/activity","lib/features/gallery","test",".github/workflows"
 $dirs | ForEach-Object { New-Item -ItemType Directory -Force $_ }
 ```
 
-1.8 Replace analysis_options.yaml with strict settings.
+1.8 I replace analysis_options.yaml with strict settings.
 
 ```yaml
 include: package:flutter_lints/flutter.yaml
@@ -98,7 +101,7 @@ linter:
     prefer_const_constructors: true
 ```
 
-1.9 Create .github/workflows/ci.yml.
+1.9 I create .github/workflows/ci.yml.
 
 ```yaml
 name: ci
@@ -117,19 +120,90 @@ jobs:
       - run: cd packages/wm_ui && flutter pub get && flutter analyze && flutter test
 ```
 
-1.10 Check that everything resolves and analyzes cleanly.
+1.10 I check that everything resolves and analyzes cleanly.
 
 ```powershell
 flutter pub get
 flutter analyze
 ```
 
-### Troubleshooting: NDK not found on the first run
 
-The error says Android sdkmanager did not install NDK 28.2.13676358. Gradle tried to install it automatically and the deprecated sdkmanager route failed. Install it by hand, either in Android Studio (SDK Tools, then NDK Side by side, version 28.2.13676358) or with this command.
+Troubleshooting: NDK not found on the first run
+-----------------------------------------------
+
+The error says Android sdkmanager did not install NDK 28.2.13676358. Gradle tried to install it automatically and the deprecated sdkmanager route failed. I install it by hand, either in Android Studio (SDK Tools, then NDK Side by side, version 28.2.13676358) or with this command.
 
 ```powershell
 & "C:\Android\sdk\cmdline-tools\latest\bin\sdkmanager.bat" --sdk_root="C:\Android\sdk" "ndk;28.2.13676358"
 ```
 
-Then run flutter run again.
+Then I run flutter run again.
+
+
+Git and GitHub
+--------------
+
+I set up git once on the machine, then start the repo and make each commit by hand.
+
+```powershell
+git config --global user.name "Your Name"
+git config --global user.email "your-email@example.com"
+git config --global init.defaultBranch main
+git init -b main
+```
+
+Each step ends with a commit. I read the list from git status before committing.
+
+```powershell
+git add .
+git status
+git commit -m "type: short message"
+git push
+```
+
+The first time, after creating an empty public repo on GitHub, I connect it and push.
+
+```powershell
+git remote add origin https://github.com/krellC137/wiremit-app.git
+git push -u origin main
+```
+
+
+Step 2: Tokens and theme
+------------------------
+
+2.1 I add material_ui to the package. In Flutter 3.50 the old material import is deprecated, so wm_ui needs this.
+
+```powershell
+cd packages/wm_ui
+flutter pub add material_ui
+```
+
+2.2 I create the token files inside packages/wm_ui.
+
+```
+lib/src/tokens/colors.dart
+lib/src/tokens/layout.dart
+lib/src/tokens/typography.dart
+lib/src/tokens/theme.dart
+lib/wm_ui.dart
+tool/contrast.dart
+```
+
+2.3 I delete the template test, because it refers to a Calculator that does not exist.
+
+```powershell
+Remove-Item test/wm_ui_test.dart
+```
+
+2.4 I run the contrast check. It prints PASS or FAIL for every text and background pair in both themes.
+
+```powershell
+dart run tool/contrast.dart
+```
+
+2.5 I analyze the package.
+
+```powershell
+flutter analyze
+```
