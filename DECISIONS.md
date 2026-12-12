@@ -83,6 +83,14 @@ The height is a minimum and not a fixed value, so at large text sizes the label 
 I use a spinner here because a button loads for a moment on one action. Screens will use skeletons for loading content.
 
 
+Status chip and amount display
+------------------------------
+
+The status chip is a small pill with five statuses. Pending uses the warning colours, Paid and Active use success, Failed uses error, and Cancelled uses secondary text on a muted surface. The label is always written out, so the meaning never depends on colour alone. Screen readers hear the status as a sentence, for example Status: Pending. Each colour pair is already covered by the contrast script.
+
+The amount display uses the Display style with tabular figures, so digits line up. It takes text that is already formatted, because money formatting is shared logic and will live in the app's core folder. The package never depends on app code. A hidden flag swaps the amount for dots, and screen readers hear Amount hidden, so the real number is not read out. This is the base for the hide balance feature on the dashboard.
+
+
 Fonts
 -----
 

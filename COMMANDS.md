@@ -251,6 +251,24 @@ flutter run
 ```
 
 
+Step 3, piece 3: Status chip and amount display
+-----------------------------------------------
+
+3.6 I create the two components in the package, export them from wm_ui.dart, and add them to the gallery.
+
+```
+packages/wm_ui/lib/src/components/wm_status_chip.dart
+packages/wm_ui/lib/src/components/wm_amount_display.dart
+```
+
+3.7 I analyze and run, then check all five chips and both amount states in light and dark.
+
+```powershell
+flutter analyze
+flutter run
+```
+
+
 Troubleshooting: compile against SDK 37
 ---------------------------------------
 

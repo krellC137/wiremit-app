@@ -50,7 +50,15 @@ On the emulator the primary button darkens while I hold it, the disabled buttons
 The button reads every colour, size and radius from the tokens, and its height is a minimum so large text will not clip.
 
 
+Step 3, piece 3: Status chip and amount display
+-----------------------------------------------
+
+I build WmStatusChip and WmAmountDisplay in wm_ui and add them to the gallery. The chip shows Pending, Paid, Active, Failed and Cancelled with the colours the brief asks for. The amount display shows a balance in the Display style, and a hidden version with dots.
+
+On the emulator the chips wrap onto a second line on a narrow screen instead of overflowing, and the hidden amount reads USD with six dots. I also remove the loose amount line from the top of the gallery, because the real component replaces it.
+
+
 Next
 ----
 
-I will build the status chip and the amount display next, then the card tile, list row, segmented control, code input, step indicator, camera frame and wallet button, and add each to the gallery.
+I will build the card tile and the list row next, then the segmented control, code input, step indicator, camera frame and wallet button, and add each to the gallery.

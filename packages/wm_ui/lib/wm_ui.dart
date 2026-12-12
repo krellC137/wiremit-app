@@ -5,3 +5,5 @@ export 'src/tokens/layout.dart';
 export 'src/tokens/theme.dart';
 export 'src/tokens/typography.dart';
 export 'src/components/wm_button.dart';
+export 'src/components/wm_status_chip.dart';
+export 'src/components/wm_amount_display.dart';
