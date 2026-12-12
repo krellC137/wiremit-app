@@ -65,6 +65,15 @@ class GalleryScreen extends StatelessWidget {
             onTap: () {},
           ),
           const WmListRow(title: 'Row without leading or trailing'),
+          const _Section('Segmented control'),
+          const _SegmentedDemo(),
+          const _Section('Step indicator'),
+          const WmStepIndicator(
+              current: 1, total: 3, label: 'Identity document'),
+          const _Gap(),
+          const WmStepIndicator(current: 2, total: 3, label: 'Liveness'),
+          const _Gap(),
+          const WmStepIndicator(current: 3, total: 3, label: 'Review'),
           const _Section('Primary button'),
           WmButton(label: 'Continue', onPressed: () {}),
           const _Gap(),
@@ -89,6 +98,26 @@ class GalleryScreen extends StatelessWidget {
               label: 'Disabled', onPressed: null, kind: WmButtonKind.text),
         ],
       ),
+    );
+  }
+}
+
+class _SegmentedDemo extends StatefulWidget {
+  const _SegmentedDemo();
+
+  @override
+  State<_SegmentedDemo> createState() => _SegmentedDemoState();
+}
+
+class _SegmentedDemoState extends State<_SegmentedDemo> {
+  int _index = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return WmSegmentedControl(
+      options: const ['Passport', 'National ID', 'Licence'],
+      selectedIndex: _index,
+      onChanged: (i) => setState(() => _index = i),
     );
   }
 }

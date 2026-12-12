@@ -105,6 +105,14 @@ The card thumbnail needs to stay a dark brand colour in both themes, and no exis
 The amount display gets a small option for list rows. It uses the Body size and keeps tabular figures, so amounts in a list line up.
 
 
+Segmented control and step indicator
+------------------------------------
+
+The segmented control is a row of connected options where exactly one is selected. It is stateless: the parent owns the selected index and passes an onChanged callback, so there is one source of truth and the control cannot drift from the screen. The selected segment is filled with the primary colour and uses heavier text, so the selection does not depend on colour alone. Each segment has a minimum height and tells a screen reader that it is a button and whether it is selected.
+
+The step indicator will show progress through the identity verification flow. It draws one thin bar per step and fills the bars up to the current step, animated with the motion token so it respects reduce motion. A caption such as Step 2 of 3: Liveness repeats the progress in words, and the bars and caption are one item for a screen reader.
+
+
 Fonts
 -----
 

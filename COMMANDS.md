@@ -297,6 +297,24 @@ flutter run
 ```
 
 
+Step 3, piece 5: Segmented control and step indicator
+-----------------------------------------------------
+
+3.11 I create the segmented control and the step indicator. I export both from wm_ui.dart and add a section for each to the gallery, with a small stateful demo so the segments can be tapped.
+
+```
+packages/wm_ui/lib/src/components/wm_segmented_control.dart
+packages/wm_ui/lib/src/components/wm_step_indicator.dart
+```
+
+3.12 I run analyze and the app, then check both components in light and dark.
+
+```powershell
+flutter analyze
+flutter run
+```
+
+
 Troubleshooting: compile against SDK 37
 ---------------------------------------
 

@@ -68,7 +68,15 @@ I add the cardArt and onCardArt tokens so the card thumbnail stays dark in both 
 On the emulator in dark mode the tiles and the row look right. The thumbnail is fairly close in tone to the tile behind it, which I accept because it is decorative and the text beside it carries the meaning.
 
 
+Step 3, piece 5: Segmented control and step indicator
+-----------------------------------------------------
+
+I build WmSegmentedControl and WmStepIndicator in wm_ui and add them to the gallery. The segmented control has three options and the filled pill moves to whichever segment I tap. The step indicator is shown at steps 1, 2 and 3 of 3, with one, two and three filled bars and a caption under each.
+
+On the emulator both components look right in light and dark mode, and the empty bars stay visible against the background.
+
+
 Next
 ----
 
-I will build the segmented control, code input, step indicator, camera frame and wallet button, then the card face for the card details screen, and add each to the gallery.
+I will build the code input, camera frame and wallet button, then the card face for the card details screen, and add each to the gallery.
