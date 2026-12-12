@@ -123,6 +123,14 @@ The component never decides if a code is right. It reports changes and completio
 For a screen reader the boxes and the hidden field are one text field, labelled One-time code, with a value such as 3 of 6 digits entered.
 
 
+Camera frame
+------------
+
+The camera frame is the viewfinder for the identity flow. It takes any widget as its child and draws a guide on top, so the real camera preview will go into that slot later and the component itself does not depend on the camera package. The document shape draws four corner brackets for the ID, and the face shape draws an oval for the liveness step. A hint line sits on a dark strip at the bottom.
+
+The backdrop and guide use the cardArt and onCardArt tokens, so the frame stays dark like a viewfinder in both themes and the guide is always readable against it. The hint is also the label a screen reader reads, so the instruction does not depend on seeing the guide.
+
+
 Fonts
 -----
 

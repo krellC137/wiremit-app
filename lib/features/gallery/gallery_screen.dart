@@ -76,6 +76,17 @@ class GalleryScreen extends StatelessWidget {
           const WmStepIndicator(current: 3, total: 3, label: 'Review'),
           const _Section('Code input'),
           const _CodeDemo(),
+          const _Section('Camera frame'),
+          const WmCameraFrame(
+            hint: 'Fit the front of your ID inside the frame',
+            child: SizedBox.expand(),
+          ),
+          const _Gap(),
+          const WmCameraFrame(
+            shape: WmFrameShape.face,
+            hint: 'Centre your face in the oval',
+            child: SizedBox.expand(),
+          ),
           const _Section('Primary button'),
           WmButton(label: 'Continue', onPressed: () {}),
           const _Gap(),

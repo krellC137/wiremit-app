@@ -332,6 +332,23 @@ flutter run
 ```
 
 
+Step 3, piece 7: Camera frame
+-----------------------------
+
+3.15 I create the camera frame, export it from wm_ui.dart, and add a document frame and a face frame to the gallery.
+
+```
+packages/wm_ui/lib/src/components/wm_camera_frame.dart
+```
+
+3.16 I run analyze and the app, and check both frames in light and dark.
+
+```powershell
+flutter analyze
+flutter run
+```
+
+
 Troubleshooting: compile against SDK 37
 ---------------------------------------
 

@@ -84,7 +84,15 @@ I build WmCodeInput in wm_ui and add it to the gallery. Tapping the boxes opens 
 On the emulator it works in light and dark mode.
 
 
+Step 3, piece 7: Camera frame
+-----------------------------
+
+I build WmCameraFrame in wm_ui and add it to the gallery, once with the document shape and once with the face shape. The document frame is landscape with four white corner brackets, the face frame is portrait with an oval, and each has its hint on a dark strip at the bottom. The gallery uses an empty dark box as the child, because the real camera preview comes with the identity flow.
+
+On the emulator both frames look right in light and dark mode.
+
+
 Next
 ----
 
-I will build the camera frame and wallet button, then the card face for the card details screen, and add each to the gallery.
+I will build the wallet button, then the card face for the card details screen, and add each to the gallery.
