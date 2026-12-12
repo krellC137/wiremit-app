@@ -76,7 +76,15 @@ I build WmSegmentedControl and WmStepIndicator in wm_ui and add them to the gall
 On the emulator both components look right in light and dark mode, and the empty bars stay visible against the background.
 
 
+Step 3, piece 6: Code input
+---------------------------
+
+I build WmCodeInput in wm_ui and add it to the gallery. Tapping the boxes opens the number keyboard, digits fill the boxes from the left, and the active box has a thicker green border. Entering 000000 in the gallery demo turns the boxes red and shows the message under them, and typing again clears it.
+
+On the emulator it works in light and dark mode.
+
+
 Next
 ----
 
-I will build the code input, camera frame and wallet button, then the card face for the card details screen, and add each to the gallery.
+I will build the camera frame and wallet button, then the card face for the card details screen, and add each to the gallery.

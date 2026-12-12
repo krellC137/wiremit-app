@@ -74,6 +74,8 @@ class GalleryScreen extends StatelessWidget {
           const WmStepIndicator(current: 2, total: 3, label: 'Liveness'),
           const _Gap(),
           const WmStepIndicator(current: 3, total: 3, label: 'Review'),
+          const _Section('Code input'),
+          const _CodeDemo(),
           const _Section('Primary button'),
           WmButton(label: 'Continue', onPressed: () {}),
           const _Gap(),
@@ -118,6 +120,29 @@ class _SegmentedDemoState extends State<_SegmentedDemo> {
       options: const ['Passport', 'National ID', 'Licence'],
       selectedIndex: _index,
       onChanged: (i) => setState(() => _index = i),
+    );
+  }
+}
+
+class _CodeDemo extends StatefulWidget {
+  const _CodeDemo();
+
+  @override
+  State<_CodeDemo> createState() => _CodeDemoState();
+}
+
+class _CodeDemoState extends State<_CodeDemo> {
+  bool _failed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return WmCodeInput(
+      hasError: _failed,
+      errorText: _failed ? 'That code is incorrect. Try again.' : null,
+      onChanged: (_) {
+        if (_failed) setState(() => _failed = false);
+      },
+      onCompleted: (code) => setState(() => _failed = code == '000000'),
     );
   }
 }

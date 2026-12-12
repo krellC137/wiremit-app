@@ -113,6 +113,16 @@ The segmented control is a row of connected options where exactly one is selecte
 The step indicator will show progress through the identity verification flow. It draws one thin bar per step and fills the bars up to the current step, animated with the motion token so it respects reduce motion. A caption such as Step 2 of 3: Liveness repeats the progress in words, and the bars and caption are one item for a screen reader.
 
 
+Code input
+----------
+
+The code input is the six-digit box row for the one-time code in the wallet flow. It uses one hidden text field that holds the digits, and draws six boxes from that text. That way the keyboard, paste and autofill work normally, and I do not have to move focus between six separate fields. Tapping anywhere on the boxes focuses the hidden field, and a formatter accepts only digits and stops at the length.
+
+The component never decides if a code is right. It reports changes and completion, and the parent passes hasError and errorText. This will let the wallet flow fail 000000 as the brief asks, while the widget stays reusable. In the error state the boxes use the error colours and a message appears under them, so the failure is not shown by colour alone.
+
+For a screen reader the boxes and the hidden field are one text field, labelled One-time code, with a value such as 3 of 6 digits entered.
+
+
 Fonts
 -----
 

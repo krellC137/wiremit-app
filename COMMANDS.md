@@ -315,6 +315,23 @@ flutter run
 ```
 
 
+Step 3, piece 6: Code input
+---------------------------
+
+3.13 I create the code input, export it from wm_ui.dart, and add a section to the gallery with a small demo that treats 000000 as a wrong code.
+
+```
+packages/wm_ui/lib/src/components/wm_code_input.dart
+```
+
+3.14 I run analyze and the app, type digits, enter 000000, and check light and dark.
+
+```powershell
+flutter analyze
+flutter run
+```
+
+
 Troubleshooting: compile against SDK 37
 ---------------------------------------
 
