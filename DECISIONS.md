@@ -131,6 +131,16 @@ The camera frame is the viewfinder for the identity flow. It takes any widget as
 The backdrop and guide use the cardArt and onCardArt tokens, so the frame stays dark like a viewfinder in both themes and the guide is always readable against it. The hint is also the label a screen reader reads, so the instruction does not depend on seeing the guide.
 
 
+Wallet button
+-------------
+
+The wallet button is drawn by hand and shows the platform's own wording: Add to Apple Wallet on iOS and Add to Google Wallet on Android. It reads the platform from the theme, so a test can override it, and the gallery forces each style so I can see both on one phone.
+
+The Apple style has a rounded-corner shape and a black fill with white text, and it inverts to a white fill with black text in dark mode. The Google style is a pill with a black fill and white text in both themes, with a thin border so it stays visible on a dark background. Both keep a minimum height of 52, fade when pressed and when disabled, and have the wording as their screen reader label.
+
+The wallet glyph is a simple shape I draw with a CustomPainter. It is not the official artwork, and a production app would use the official assets from each platform. I will say this in the README, together with the guidelines I followed.
+
+
 Fonts
 -----
 

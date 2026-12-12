@@ -92,7 +92,15 @@ I build WmCameraFrame in wm_ui and add it to the gallery, once with the document
 On the emulator both frames look right in light and dark mode.
 
 
+Step 3, piece 8: Wallet button
+------------------------------
+
+I build WmWalletButton in wm_ui and add it to the gallery as an Apple button, a Google button and a disabled one. The Apple button has a rounded-corner shape and the Google one is a pill, and each shows its own wording. Holding a button fades it slightly.
+
+In dark mode the Apple button flips to white with black text, and the Google button stays black with a thin border. Both look right on the emulator. My first analyze run failed because defaultTargetPlatform was not exported, so I read the platform from the theme instead, which is also easier to test.
+
+
 Next
 ----
 
-I will build the wallet button, then the card face for the card details screen, and add each to the gallery.
+I will build the card face for the card details screen and add it to the gallery. That finishes the component list, and I move on to the shared logic and the data layer.

@@ -349,6 +349,25 @@ flutter run
 ```
 
 
+Step 3, piece 8: Wallet button
+------------------------------
+
+3.17 I create the wallet button, export it from wm_ui.dart, and add an Apple, a Google and a disabled button to the gallery.
+
+```
+packages/wm_ui/lib/src/components/wm_wallet_button.dart
+```
+
+3.18 I run analyze and the app, and check light and dark. The adb command is called by its full path.
+
+```powershell
+flutter analyze
+flutter run
+& "C:\Android\sdk\platform-tools\adb.exe" shell cmd uimode night yes
+& "C:\Android\sdk\platform-tools\adb.exe" shell cmd uimode night no
+```
+
+
 Troubleshooting: compile against SDK 37
 ---------------------------------------
 

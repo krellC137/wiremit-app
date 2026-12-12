@@ -13,3 +13,4 @@ export 'src/components/wm_segmented_control.dart';
 export 'src/components/wm_step_indicator.dart';
 export 'src/components/wm_code_input.dart';
 export 'src/components/wm_camera_frame.dart';
+export 'src/components/wm_wallet_button.dart';
