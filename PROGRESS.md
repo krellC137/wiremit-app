@@ -58,7 +58,17 @@ I build WmStatusChip and WmAmountDisplay in wm_ui and add them to the gallery. T
 On the emulator the chips wrap onto a second line on a narrow screen instead of overflowing, and the hidden amount reads USD with six dots. I also remove the loose amount line from the top of the gallery, because the real component replaces it.
 
 
+Step 3, piece 4: List row and card tile
+---------------------------------------
+
+I build WmListRow with WmAvatar, and WmCardTile, in wm_ui, and add them to the gallery. The row shows an avatar, a title and subtitle, and an amount over a status chip. The tile shows the card thumbnail, the name, the masked number and a wallet status chip.
+
+I add the cardArt and onCardArt tokens so the card thumbnail stays dark in both themes, and the contrast script now checks 26 pairs. I also add a small option to the amount display for list rows, with tabular figures kept.
+
+On the emulator in dark mode the tiles and the row look right. The thumbnail is fairly close in tone to the tile behind it, which I accept because it is decorative and the text beside it carries the meaning.
+
+
 Next
 ----
 
-I will build the card tile and the list row next, then the segmented control, code input, step indicator, camera frame and wallet button, and add each to the gallery.
+I will build the segmented control, code input, step indicator, camera frame and wallet button, then the card face for the card details screen, and add each to the gallery.

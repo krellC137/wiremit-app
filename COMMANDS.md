@@ -269,6 +269,34 @@ flutter run
 ```
 
 
+Step 3, piece 4: List row and card tile
+---------------------------------------
+
+3.8 I add two colour tokens for the card thumbnail, and add them to the contrast script.
+
+```
+packages/wm_ui/lib/src/tokens/colors.dart
+packages/wm_ui/tool/contrast.dart
+```
+
+3.9 I create the list row with its avatar, and the card tile. I export both from wm_ui.dart and add them to the gallery.
+
+```
+packages/wm_ui/lib/src/components/wm_list_row.dart
+packages/wm_ui/lib/src/components/wm_card_tile.dart
+```
+
+3.10 I run the contrast check, which now prints 26 passes, then analyze and run the app.
+
+```powershell
+cd packages/wm_ui
+dart run tool/contrast.dart
+cd ../..
+flutter analyze
+flutter run
+```
+
+
 Troubleshooting: compile against SDK 37
 ---------------------------------------
 

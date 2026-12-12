@@ -19,6 +19,8 @@ class WmColors extends ThemeExtension<WmColors> {
     required this.warningBg,
     required this.error,
     required this.errorBg,
+    required this.cardArt,
+    required this.onCardArt,
   });
 
   final Color primary;
@@ -39,6 +41,8 @@ class WmColors extends ThemeExtension<WmColors> {
   final Color warningBg;
   final Color error;
   final Color errorBg;
+  final Color cardArt;
+  final Color onCardArt;
 
   static const light = WmColors(
     primary: Color(0xFF3C5D47),
@@ -57,6 +61,8 @@ class WmColors extends ThemeExtension<WmColors> {
     warningBg: Color(0xFFFBEBC8),
     error: Color(0xFFB3261E),
     errorBg: Color(0xFFFBE0DE),
+    cardArt: Color(0xFF141F1A),
+    onCardArt: Color(0xFFEFF5F2),
   );
 
   static const dark = WmColors(
@@ -76,6 +82,8 @@ class WmColors extends ThemeExtension<WmColors> {
     warningBg: Color(0xFF3A2B08),
     error: Color(0xFFF2A7A1),
     errorBg: Color(0xFF3B1512),
+    cardArt: Color(0xFF3D5C4D),
+    onCardArt: Color(0xFFEFF5F2),
   );
 
   @override

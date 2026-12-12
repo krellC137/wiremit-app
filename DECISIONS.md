@@ -91,6 +91,20 @@ The status chip is a small pill with five statuses. Pending uses the warning col
 The amount display uses the Display style with tabular figures, so digits line up. It takes text that is already formatted, because money formatting is shared logic and will live in the app's core folder. The package never depends on app code. A hidden flag swaps the amount for dots, and screen readers hear Amount hidden, so the real number is not read out. This is the base for the hide balance feature on the dashboard.
 
 
+List row and card tile
+----------------------
+
+The list row has a leading slot, a title with an optional subtitle, and a trailing slot. The slots take widgets, not data, so the package never learns about money or statuses. The activity list will put an amount and a status chip in the trailing slot, and another screen could put a switch there. The text column wraps at large text sizes, the minimum height is 48, and a screen reader reads the whole row as one item.
+
+The avatar is a 40 pixel circle with initials, used in the leading slot.
+
+The card tile is the Wiremit Visa row on the dashboard. It only ever receives a masked number, so a full card number never reaches the widget. Its trailing slot holds a status chip, so the dashboard decides whether it says Not in wallet or In wallet. The large black card on the card details screen is a different widget and will be built with that screen.
+
+The card thumbnail needs to stay a dark brand colour in both themes, and no existing semantic colour fitted. I added two tokens, cardArt and onCardArt, so components still never use raw colours, and I added them to the contrast script. It now checks 26 pairs and all pass.
+
+The amount display gets a small option for list rows. It uses the Body size and keeps tabular figures, so amounts in a list line up.
+
+
 Fonts
 -----
 

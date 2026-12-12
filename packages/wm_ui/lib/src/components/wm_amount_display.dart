@@ -9,12 +9,14 @@ class WmAmountDisplay extends StatelessWidget {
     this.hidden = false,
     this.currency = '',
     this.color,
+    this.small = false,
   });
 
   final String text;
   final String currency;
   final bool hidden;
   final Color? color;
+  final bool small;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +28,10 @@ class WmAmountDisplay extends StatelessWidget {
       excludeSemantics: true,
       child: Text(
         '$prefix$shown',
-        style: WmText.display.copyWith(color: color ?? context.wm.textPrimary),
+        style: (small ? WmText.body : WmText.display).copyWith(
+          color: color ?? context.wm.textPrimary,
+          fontFeatures: const [FontFeature.tabularFigures()],
+        ),
       ),
     );
   }

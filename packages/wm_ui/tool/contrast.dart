@@ -24,6 +24,7 @@ void main() {
       'textSecondary': 0x3B5E4D, 'borderStrong': 0x669980,
       'success': 0x14653A, 'successBg': 0xDDF0E3, 'warning': 0x7A4F00,
       'warningBg': 0xFBEBC8, 'error': 0xB3261E, 'errorBg': 0xFBE0DE,
+      'cardArt': 0x141F1A, 'onCardArt': 0xEFF5F2,
     },
     'dark': {
       'primary': 0x83AF92, 'onPrimary': 0x0A100C, 'background': 0x0A0F0D,
@@ -31,6 +32,7 @@ void main() {
       'textSecondary': 0xA1C4B3, 'borderStrong': 0x527A66,
       'success': 0x7FD6A0, 'successBg': 0x16301F, 'warning': 0xF2C265,
       'warningBg': 0x3A2B08, 'error': 0xF2A7A1, 'errorBg': 0x3B1512,
+      'cardArt': 0x3D5C4D, 'onCardArt': 0xEFF5F2,
     },
   };
   const pairs = [
@@ -45,6 +47,7 @@ void main() {
     ['error', 'errorBg', 4.5],
     ['error', 'surface', 4.5],
     ['primary', 'surface', 4.5],
+    ['onCardArt', 'cardArt', 4.5],
     ['borderStrong', 'surface', 3.0],
   ];
   var failed = false;

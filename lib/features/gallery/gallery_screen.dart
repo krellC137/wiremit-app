@@ -33,6 +33,38 @@ class GalleryScreen extends StatelessWidget {
               WmStatusChip(status: WmStatus.cancelled),
             ],
           ),
+          const _Section('Card tile'),
+          WmCardTile(
+            name: 'Wiremit Visa',
+            maskedNumber: '•••• 4417',
+            trailing: const WmStatusChip(
+                status: WmStatus.pending, label: 'Not in wallet'),
+            onTap: () {},
+          ),
+          const _Gap(),
+          WmCardTile(
+            name: 'Wiremit Visa',
+            maskedNumber: '•••• 4417',
+            trailing: const WmStatusChip(
+                status: WmStatus.active, label: 'In wallet'),
+            onTap: () {},
+          ),
+          const _Section('List row'),
+          WmListRow(
+            leading: const WmAvatar(initials: 'TM'),
+            title: 'Tariro M.',
+            subtitle: 'Today, 08:12',
+            trailing: const Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                WmAmountDisplay(currency: 'USD', text: '100.00', small: true),
+                SizedBox(height: WmSpace.xs),
+                WmStatusChip(status: WmStatus.pending),
+              ],
+            ),
+            onTap: () {},
+          ),
+          const WmListRow(title: 'Row without leading or trailing'),
           const _Section('Primary button'),
           WmButton(label: 'Continue', onPressed: () {}),
           const _Gap(),
