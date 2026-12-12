@@ -368,6 +368,24 @@ flutter run
 ```
 
 
+Step 3, piece 9: Neutral dark theme
+-----------------------------------
+
+3.19 I change the dark neutrals in colors.dart and the matching values in the contrast script, then rerun the check and restart the app with the phone in dark mode.
+
+```
+packages/wm_ui/lib/src/tokens/colors.dart
+packages/wm_ui/tool/contrast.dart
+```
+
+```powershell
+cd packages/wm_ui
+dart run tool/contrast.dart
+cd ../..
+flutter run
+```
+
+
 Troubleshooting: compile against SDK 37
 ---------------------------------------
 

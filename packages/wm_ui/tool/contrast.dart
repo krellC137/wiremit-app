@@ -27,9 +27,9 @@ void main() {
       'cardArt': 0x141F1A, 'onCardArt': 0xEFF5F2,
     },
     'dark': {
-      'primary': 0x83AF92, 'onPrimary': 0x0A100C, 'background': 0x0A0F0D,
-      'surface': 0x141F1A, 'surfaceMuted': 0x293D33, 'textPrimary': 0xEFF5F2,
-      'textSecondary': 0xA1C4B3, 'borderStrong': 0x527A66,
+      'primary': 0x83AF92, 'onPrimary': 0x0A100C, 'background': 0x141716,
+      'surface': 0x1D2120, 'surfaceMuted': 0x2A2F2D, 'textPrimary': 0xF1F4F3,
+      'textSecondary': 0xB2BCB8, 'borderStrong': 0x6B7672,
       'success': 0x7FD6A0, 'successBg': 0x16301F, 'warning': 0xF2C265,
       'warningBg': 0x3A2B08, 'error': 0xF2A7A1, 'errorBg': 0x3B1512,
       'cardArt': 0x3D5C4D, 'onCardArt': 0xEFF5F2,

@@ -100,6 +100,14 @@ I build WmWalletButton in wm_ui and add it to the gallery as an Apple button, a 
 In dark mode the Apple button flips to white with black text, and the Google button stays black with a thin border. Both look right on the emulator. My first analyze run failed because defaultTargetPlatform was not exported, so I read the platform from the theme instead, which is also easier to test.
 
 
+Step 3, piece 9: Neutral dark theme
+-----------------------------------
+
+On the emulator the dark theme felt like too much green, because the background, cards, borders and the card thumbnail were all green tinted. I tried a plum tinted background first, then a neutral charcoal, 141716, and I kept the charcoal. The surfaces, borders and text were matched to it, so green is now only the accent colour.
+
+The contrast script still prints 26 passes and no failures. The light theme is unchanged.
+
+
 Next
 ----
 

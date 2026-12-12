@@ -56,6 +56,8 @@ In the light theme the primary fill is primary 700 with white text. White on pri
 
 In the dark theme the primary fill is primary 600 with primary 950 text, and secondary text is a pale green.
 
+After seeing the dark theme on the emulator I changed its neutrals. The page, cards, borders and the card thumbnail were all tinted green, so nothing stood out and the screen felt like green on green. I moved the dark background to a neutral charcoal, 141716, with a slightly lighter surface, 1D2120, and a muted surface and soft border of 2A2F2D. The strong border is 6B7672 and the text is F1F4F3, with B2BCB8 for secondary text. Green is now only the accent: buttons, the selected segment, chips and the card thumbnail. The contrast script still passes all 26 pairs. The light theme keeps the sage tint.
+
 I added a borderStrong colour for input borders and outlined buttons. WCAG asks for 3 to 1 on the edges of controls, and the soft border was too faint. Success, warning and error colours are not in the supplied palette, so I added my own, each with a tinted background for status chips.
 
 A script at packages/wm_ui/tool/contrast.dart checks every text and background pair in both themes. All 24 pairs pass, and I will rerun the script whenever a colour changes. The lowest is 3.26 to 1 for the input border, which needs 3 to 1.
